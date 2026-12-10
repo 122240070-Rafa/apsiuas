@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b31">
+<title>HerbaFlow — Sistem Informasi Persediaan & Pengadaan</title>
+<style>
+:root{--forest:#123b31;--forest2:#1c5142;--leaf:#4d8b65;--lime:#c8e39a;--mint:#e8f2e9;--paper:#fff;--bg:#f4f7f3;--ink:#183b32;--muted:#718078;--line:#e1e9e1;--gold:#d9a441;--red:#c95e54;--blue:#5c83a5;--shadow:0 16px 42px rgba(18,59,49,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.login-wrap{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;background:#f4f7f3}
+.login-visual{position:relative;overflow:hidden;padding:clamp(32px,6vw,90px);background:radial-gradient(circle at 80% 15%,rgba(200,227,154,.2),transparent 24%),linear-gradient(145deg,#10372e,#1b5745 62%,#477a5b);color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.login-visual:before,.login-visual:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.12);border-radius:50%;width:440px;height:440px;right:-190px;bottom:-140px}.login-visual:after{width:330px;height:330px;right:-125px;bottom:-85px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.04em}.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#d9edb4,#86b77a);display:grid;place-items:center;color:#153d31;font-size:19px;box-shadow:0 7px 18px #061d1838}.brand small{display:block;font-size:10px;letter-spacing:.15em;color:#c7ddca;font-weight:700;margin-top:2px}
+.visual-copy{position:relative;z-index:1;max-width:600px;margin:70px 0}.eyebrow{font-size:10px;letter-spacing:.19em;text-transform:uppercase;font-weight:850;color:#a9d38d}.visual-copy h1{font-size:clamp(40px,5vw,68px);line-height:1.02;letter-spacing:-.055em;margin:16px 0}.visual-copy p{font-size:15px;line-height:1.8;color:#d6e7d9;max-width:480px}.visual-pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px}.visual-pills span{border:1px solid #ffffff35;background:#ffffff10;border-radius:99px;padding:8px 12px;font-size:10px;color:#e7f1e7}
+.visual-bottom{position:relative;z-index:1;color:#b9d1bf;font-size:11px}
+.login-panel{display:flex;align-items:center;justify-content:center;padding:35px}.login-card{width:min(420px,100%);background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px;box-shadow:var(--shadow)}.login-card h2{font-size:27px;letter-spacing:-.04em;margin:0 0 5px}.login-card>p{color:var(--muted);font-size:12px;margin:0 0 26px}.field{display:flex;flex-direction:column;gap:7px;margin:14px 0}.field label{font-size:11px;font-weight:750;color:#476057}.field input,.field select,.field textarea{width:100%;border:1px solid #dce6dd;border-radius:11px;padding:12px 13px;background:#fbfdfb;color:var(--ink);outline:none;font-size:13px}.field input:focus,.field select:focus,.field textarea:focus{border-color:#6b9d78;box-shadow:0 0 0 3px #4d8b651c}.primary{background:var(--forest);color:#fff;border:0;border-radius:11px;padding:12px 16px;font-weight:750;font-size:12px;transition:.2s}.primary:hover{background:var(--forest2);transform:translateY(-1px)}.secondary{background:#fff;color:var(--forest);border:1px solid var(--line);border-radius:11px;padding:10px 14px;font-weight:700;font-size:11px}.full{width:100%}.login-error{color:var(--red);font-size:11px;min-height:16px;margin-top:9px}.awal-toggle{margin-top:18px;color:var(--leaf);font-size:11px;font-weight:750;background:none;border:0;padding:0}.awal-box{display:none;background:#f5f9f4;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px;font-size:10px;color:#5c7166;line-height:1.8}.awal-box.show{display:block}.awal-box code{font-weight:800;color:var(--forest)}
+.app{display:none;min-height:100vh}.topbar{height:68px;position:sticky;top:0;z-index:50;background:#ffffffed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px}.topbar-left{display:flex;align-items:center;gap:14px}.topbar .brand{color:var(--forest)}.topbar .brand small{color:var(--muted)}.topbar-right{display:flex;align-items:center;gap:12px}.awal-tag{font-size:9px;font-weight:850;letter-spacing:.12em;color:#916c25;background:#fff4d9;border:1px solid #f1dfb6;padding:7px 9px;border-radius:99px}.user-chip{display:flex;align-items:center;gap:9px;border-left:1px solid var(--line);padding-left:14px}.avatar{width:33px;height:33px;border-radius:50%;background:var(--mint);color:var(--forest);display:grid;place-items:center;font-weight:850;font-size:11px}.user-chip strong{display:block;font-size:11px}.user-chip small{display:block;font-size:9px;color:var(--muted);margin-top:2px}.icon-btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;color:var(--forest);font-size:12px}
+.shell{display:grid;grid-template-columns:245px minmax(0,1fr);max-width:1700px;margin:0 auto}.sidebar{position:sticky;top:68px;height:calc(100vh - 68px);overflow:auto;background:#fbfdfb;border-right:1px solid var(--line);padding:22px 14px}.side-caption{font-size:9px;text-transform:uppercase;letter-spacing:.16em;color:#9aa89f;font-weight:850;padding:10px 12px 8px}.nav{display:flex;flex-direction:column;gap:3px}.nav button{display:flex;align-items:center;gap:11px;text-align:left;width:100%;border:0;background:transparent;border-radius:10px;padding:10px 12px;color:#63766c;font-size:11px;font-weight:650}.nav button .ico{width:19px;text-align:center;font-size:14px}.nav button:hover,.nav button.active{background:#e8f2e9;color:var(--forest);font-weight:800}.side-bottom{margin:26px 8px 0;padding-top:16px;border-top:1px solid var(--line);font-size:9px;color:#8b9a91;line-height:1.7}
+.main{padding:28px clamp(16px,3vw,42px) 70px;min-width:0}.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:23px}.page-head .eyebrow{color:var(--leaf)}.page-head h1{font-size:clamp(24px,3vw,32px);letter-spacing:-.045em;margin:5px 0 3px}.page-head p{font-size:11px;color:var(--muted);margin:0}.head-actions{display:flex;gap:8px;flex-wrap:wrap}.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px 18px;box-shadow:0 5px 18px #143a2d08}.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:10px;font-weight:700}.stat-icon{width:31px;height:31px;border-radius:10px;background:var(--mint);display:grid;place-items:center;color:var(--forest);font-size:14px}.stat strong{display:block;font-size:28px;letter-spacing:-.05em;margin:10px 0 1px}.stat small{font-size:9px;color:var(--muted)}.content-grid{grid-template-columns:1.4fr 1fr}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 5px 18px #143a2d07;min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.panel-head h3{font-size:13px;margin:0;letter-spacing:-.02em}.panel-head p{font-size:9px;color:var(--muted);margin:3px 0 0}.text-btn{background:none;border:0;color:var(--leaf);font-size:10px;font-weight:800;padding:5px}.table-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.search{max-width:260px;width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:11px;outline:none}.table-wrap{width:100%;overflow:auto;border:1px solid #edf1ed;border-radius:12px}.data-table{width:100%;border-collapse:collapse;min-width:650px;font-size:10px}.data-table th{text-align:left;background:#f5f8f4;color:#6b7b72;font-size:9px;letter-spacing:.04em;font-weight:850;padding:11px 12px;white-space:nowrap}.data-table td{padding:12px;border-top:1px solid #edf1ed;color:#42584d;vertical-align:middle}.data-table tr:hover td{background:#fbfdfb}.cell-title{font-weight:800;color:var(--ink);font-size:10px}.cell-sub{font-size:9px;color:var(--muted);margin-top:3px}.pill{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:5px 8px;font-size:9px;font-weight:800;white-space:nowrap}.pill.green{background:#e7f4e9;color:#39744a}.pill.yellow{background:#fff4d9;color:#946e21}.pill.red{background:#fdebea;color:#b84d47}.pill.blue{background:#eaf1f8;color:#4e7195}.pill.gray{background:#eef1ee;color:#65736a}.dot{width:5px;height:5px;border-radius:50%;background:currentColor}.bar-list{display:flex;flex-direction:column;gap:14px}.bar-row{display:grid;grid-template-columns:105px 1fr 42px;gap:9px;align-items:center;font-size:9px;color:#607168}.bar-track{height:8px;background:#eef3ed;border-radius:99px;overflow:hidden}.bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#4d8b65,#b4d58e)}.activity{display:flex;flex-direction:column;gap:14px}.activity-item{display:flex;gap:10px;align-items:flex-start}.activity-icon{width:27px;height:27px;flex:0 0 27px;border-radius:9px;background:#edf4ed;display:grid;place-items:center;font-size:12px}.activity-item strong{display:block;font-size:10px}.activity-item small{display:block;color:var(--muted);font-size:9px;margin-top:3px}.alert{display:flex;gap:10px;align-items:flex-start;background:#fff8e9;border:1px solid #f1e4c7;border-radius:12px;padding:12px;margin-top:10px}.alert-icon{font-size:15px}.alert strong{font-size:10px;display:block;color:#765c2c}.alert small{font-size:9px;color:#947d4d;display:block;margin-top:3px}
+.section{display:none}.section.active{display:block}.empty{padding:28px;text-align:center;color:var(--muted);font-size:11px}.actions{display:flex;gap:6px}.mini-btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 8px;font-size:9px;color:var(--forest);font-weight:750}.mini-btn:hover{background:var(--mint)}.danger{color:#b84d47}.tagline{font-size:9px;color:var(--muted);margin-top:10px}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#0c211bc4;z-index:100;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{width:min(520px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:18px;padding:23px;box-shadow:0 25px 70px #0003}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modal-head h3{margin:0;font-size:17px}.close{border:0;background:#f1f5f1;border-radius:9px;width:30px;height:30px;font-size:17px;color:var(--ink)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.form-grid .wide{grid-column:1/-1}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}.toast{position:fixed;right:22px;bottom:22px;z-index:200;background:#173f34;color:white;border-radius:12px;padding:12px 16px;font-size:11px;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}.toast.error{background:#a93f39}
+.mobile-menu{display:none}
+@media(max-width:1050px){.shell{grid-template-columns:215px minmax(0,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}}
+@media(max-width:720px){.login-wrap{grid-template-columns:1fr}.login-visual{display:none}.login-panel{min-height:100vh;padding:18px}.login-card{padding:26px}.topbar{height:60px;padding:0 13px}.topbar .brand small{display:none}.topbar-right .awal-tag{display:none}.user-chip{padding-left:8px}.user-chip div:last-child{display:none}.shell{display:block}.sidebar{position:fixed;z-index:80;top:60px;bottom:0;left:0;height:auto;width:265px;transform:translateX(-110%);transition:.25s;box-shadow:var(--shadow)}.sidebar.open{transform:translateX(0)}.mobile-menu{display:inline-flex}.main{padding:20px 13px 55px}.page-head{align-items:flex-start;flex-direction:column}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:23px}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="login-wrap" id="loginScreen">
+  <section class="login-visual">
+    <div class="brand"><div class="brand-mark">✿</div><div>HERBAFLOW<small>INTEGRATED RAW MATERIAL SYSTEM</small></div></div>
+    <div class="visual-copy"><div class="eyebrow">Sistem Informasi Terintegrasi</div><h1>Alur bahan baku, lebih jelas & terkendali.</h1><p>Satukan informasi kebutuhan produksi, persediaan, supplier, pengadaan, dan penerimaan bahan baku dalam satu ruang kerja.</p><div class="visual-pills"><span>Inventory visibility</span><span>Supplier coordination</span><span>Procurement tracking</span></div></div>
+    <div class="visual-bottom">HerbaFlow · Prototype Sistem Informasi Pengelolaan Kebutuhan & Pengadaan Bahan Baku</div>
+  </section>
+  <section class="login-panel">
+    <div class="login-card">
+      <div class="brand" style="color:var(--forest);margin-bottom:27px"><div class="brand-mark">✿</div><div>HERBAFLOW<small style="color:var(--muted)">PORTAL INTERNAL</small></div></div>
+      <h2>Selamat datang</h2><p>Masuk menggunakan akun sesuai peran kerja Anda.</p>
+      <form id="loginForm">
+        <div class="field"><label for="username">Username</label><input id="username" autocomplete="username" placeholder="Masukkan username" required></div>
+        <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required></div>
+        <button class="primary full" type="submit">Masuk ke HerbaFlow →</button>
+        <div class="login-error" id="loginError"></div>
+      </form>
+      <div class="awal-box show" id="awalBox" style="display:block">
+        <b>Akun untuk masuk:</b><br>
+        Administrator: <code>admin</code> / <code>admin123</code><br>
+        PPIC: <code>ppic</code> / <code>ppic123</code><br>
+        Produksi: <code>produksi</code> / <code>prod123</code><br>
+        Gudang: <code>gudang</code> / <code>gudang123</code><br>
+        Pengadaan: <code>pengadaan</code> / <code>pengadaan123</code><br>
+        Supplier: <code>supplier</code> / <code>supplier123</code>
+      </div>
+      <div class="tagline">Akses menu mengikuti peran pengguna. Data disimpan pada browser ini.</div>
+    </div>
+  </section>
+</div>
+
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn mobile-menu" onclick="toggleSidebar()">☰</button>
+      <div class="brand"><div class="brand-mark">✿</div><div>HERBAFLOW<small>INVENTORY & PROCUREMENT</small></div></div>
+    </div>
+    <div class="topbar-right">
+      <span class="awal-tag">● SISTEM AKTIF</span>
+      <button class="icon-btn" onclick="resetAppData()" title="Reset data awal">↻</button>
+      <div class="user-chip"><div class="avatar" id="userAvatar">AD</div><div><strong id="userName">Administrator</strong><small id="userRole">Administrator</small></div></div>
+      <button class="icon-btn" onclick="logout()" title="Keluar">↗</button>
+    </div>
+  </header>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-caption">Workspace</div>
+      <nav class="nav" id="nav">
+        <button data-page="dashboard" class="active"><span class="ico">▦</span>Dashboard</button>
+      </nav>
+      <div class="side-caption">Operasional</div>
+      <nav class="nav" id="navOps">
+        <button data-page="materials"><span class="ico">◈</span>Data Bahan Baku</button>
+        <button data-page="needs"><span class="ico">▤</span>Kebutuhan Produksi</button>
+        <button data-page="inventory"><span class="ico">▥</span>Persediaan</button>
+        <button data-page="suppliers"><span class="ico">♧</span>Supplier & Pasokan</button>
+        <button data-page="requests"><span class="ico">⇄</span>Permintaan Pasokan</button>
+        <button data-page="supplier-portal"><span class="ico">↗</span>Portal Supplier</button>
+        <button data-page="orders"><span class="ico">▣</span>Purchase Order</button>
+        <button data-page="receiving"><span class="ico">⇩</span>Penerimaan</button>
+      </nav>
+      <div class="side-caption">Analisis</div>
+      <nav class="nav" id="navReports">
+        <button data-page="reports"><span class="ico">▧</span>Laporan & Rekap</button>
+        <button data-page="users" data-admin="true"><span class="ico">♙</span>Pengguna & Hak Akses</button>
+      </nav>
+      <div class="side-bottom">HerbaFlow · Sistem Informasi Persediaan & Pengadaan · Versi 1.0<br>Data tersimpan pada browser · Belum terhubung ke server perusahaan</div>
+    </aside>
+    <main class="main">
+      <section class="section active" id="page-dashboard">
+        <div class="page-head"><div><div class="eyebrow">OVERVIEW</div><h1>Dashboard</h1><p>Ringkasan kebutuhan bahan baku dan aktivitas pengadaan hari ini.</p></div><div class="head-actions"><button class="secondary" onclick="showPage('reports')">Lihat laporan ↗</button></div></div>
+        <div class="grid stats" id="stats"></div>
+        <div class="grid content-grid">
+          <div class="panel"><div class="panel-head"><div><h3>Ringkasan persediaan</h3><p>Posisi stok dibandingkan batas minimum</p></div><button class="text-btn" onclick="showPage('inventory')">Detail stok →</button></div><div class="bar-list" id="stockBars"></div></div>
+          <div class="panel"><div class="panel-head"><div><h3>Aktivitas terbaru</h3><p>Riwayat perubahan di sistem</p></div></div><div class="activity" id="activityList"></div></div>
+          <div class="panel"><div class="panel-head"><div><h3>Status pengadaan</h3><p>Ringkasan purchase order aktif</p></div><button class="text-btn" onclick="showPage('orders')">Lihat semua →</button></div><div id="orderSummary"></div></div>
+          <div class="panel"><div class="panel-head"><div><h3>Perlu perhatian</h3><p>Notifikasi berdasarkan data yang tercatat</p></div></div><div id="alerts"></div></div>
+        </div>
+      </section>
+      <section class="section" id="page-materials">
+        <div class="page-head"><div><div class="eyebrow">MASTER DATA</div><h1>Data Bahan Baku</h1><p>Kelola daftar bahan, satuan, dan batas minimum persediaan.</p></div><div class="head-actions"><button class="primary" onclick="openModal('material')">＋ Tambah bahan</button></div></div>
+        <div class="panel"><div class="table-tools"><input class="search" placeholder="Cari nama atau kode bahan…" oninput="renderMaterials(this.value)"><span class="tagline">Master data bahan</span></div><div id="materialsTable"></div></div>
+      </section>
+      <section class="section" id="page-needs">
+        <div class="page-head"><div><div class="eyebrow">PLANNING</div><h1>Kebutuhan Produksi</h1><p>PPIC mencatat rencana produksi dan kebutuhan bahan per periode.</p></div><div class="head-actions"><button class="primary" onclick="openModal('need')">＋ Input kebutuhan</button></div></div>
+        <div class="panel"><div class="table-tools"><input class="search" placeholder="Cari produk, periode, atau bahan…" oninput="renderNeeds(this.value)"><span class="tagline">FR-01 · Rencana & kebutuhan</span></div><div id="needsTable"></div></div>
+      </section>
+      <section class="section" id="page-inventory">
+        <div class="page-head"><div><div class="eyebrow">STOCK CONTROL</div><h1>Persediaan</h1><p>Posisi stok terkonsolidasi dari gudang dan lini produksi.</p></div><div class="head-actions"><button class="primary" onclick="openModal('stock')">＋ Perbarui stok</button></div></div>
+        <div class="panel"><div class="table-tools"><input class="search" placeholder="Cari bahan atau lokasi…" oninput="renderInventory(this.value)"><span class="tagline">FR-02 · FR-03 · NFR-02</span></div><div id="inventoryTable"></div></div>
+      </section>
+      <section class="section" id="page-suppliers">
+        <div class="page-head"><div><div class="eyebrow">SUPPLIER COLLABORATION</div><h1>Supplier & Pasokan</h1><p>Informasi ketersediaan dan estimasi waktu pasok supplier.</p></div><div class="head-actions"><button class="primary" onclick="openModal('supplier')">＋ Tambah supplier</button></div></div>
+        <div class="panel"><div class="table-tools"><input class="search" placeholder="Cari supplier atau bahan…" oninput="renderSuppliers(this.value)"><span class="tagline">FR-05 · FR-06</span></div><div id="suppliersTable"></div></div>
+      </section>
+      <section class="section" id="page-requests">
+        <div class="page-head"><div><div class="eyebrow">SUPPLIER COORDINATION</div><h1>Permintaan Pasokan</h1><p>Pengadaan mengirim permintaan ketersediaan bahan dan memantau konfirmasi supplier.</p></div><div class="head-actions"><button class="primary" onclick="openModal('request')">＋ Buat permintaan</button></div></div>
+        <div class="panel"><div class="table-tools"><input class="search" placeholder="Cari ID, bahan, supplier, atau status…" oninput="renderRequests(this.value)"><span class="tagline">FR-05 · FR-06</span></div><div id="requestsTable"></div></div>
+      </section>
+      <section class="section" id="page-orders">
+        <div class="page-head"><div><div class="eyebrow">PROCUREMENT</div><h1>Purchase Order</h1><p>Buat dan pantau pesanan bahan baku berdasarkan kebutuhan bersih.</p></div><div class="head-actions"><button class="primary" onclick="openModal('order')">＋ Buat PO</button></div></div>
+        <div class="panel"><div class="table-tools"><input class="search" placeholder="Cari nomor PO, supplier, atau status…" oninput="renderOrders(this.value)"><span class="tagline">FR-04 · FR-05 · FR-07</span></div><div id="ordersTable"></div></div>
+      </section>
+      <section class="section" id="page-receiving">
+        <div class="page-head"><div><div class="eyebrow">GOODS RECEIPT</div><h1>Penerimaan Bahan</h1><p>Catat hasil pemeriksaan barang datang dan perbarui posisi persediaan.</p></div><div class="head-actions"><button class="primary" onclick="openModal('receipt')">＋ Catat penerimaan</button></div></div>
+        <div class="panel"><div class="table-tools"><input class="search" placeholder="Cari PO, supplier, atau bahan…" oninput="renderReceipts(this.value)"><span class="tagline">Pemeriksaan & pembaruan stok</span></div><div id="receiptsTable"></div></div>
+      </section>
+      <section class="section" id="page-reports">
+        <div class="page-head"><div><div class="eyebrow">REPORTING</div><h1>Laporan & Rekap</h1><p>Rekap kebutuhan, persediaan, dan status pengadaan.</p></div><div class="head-actions"><button class="secondary" onclick="exportCSV()">↓ Ekspor CSV</button></div></div>
+        <div class="grid stats" id="reportStats"></div>
+        <div class="panel"><div class="panel-head"><div><h3>Rekap posisi bahan baku</h3><p>Stok total dan kebutuhan yang tercatat</p></div></div><div id="reportTable"></div></div>
+      </section>
+      <section class="section" id="page-users">
+        <div class="page-head"><div><div class="eyebrow">ACCESS CONTROL</div><h1>Pengguna & Hak Akses</h1><p>Ringkasan role dan batas kewenangan dalam prototype.</p></div></div>
+        <div class="panel"><div id="usersTable"></div><p class="tagline">Hak akses pada halaman ini menggambarkan pembagian peran pengguna. Untuk operasional perusahaan, autentikasi dan penyimpanan data perlu dikelola melalui server terpusat.</p></div>
+      </section>
+      <section class="section" id="page-supplier-portal">
+        <div class="page-head"><div><div class="eyebrow">SUPPLIER PORTAL</div><h1>Permintaan Pasokan Saya</h1><p>Supplier memperbarui jumlah tersedia dan estimasi waktu pasok.</p></div></div>
+        <div class="panel"><div class="table-tools"><span class="tagline">FR-06 · Update ketersediaan</span></div><div id="supplierPortalTable"></div></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h3 id="modalTitle">Form</h3><button class="close" onclick="closeModal()">×</button></div><form id="modalForm"><div id="modalFields"></div><div class="modal-actions"><button type="button" class="secondary" onclick="closeModal()">Batal</button><button type="submit" class="primary">Simpan data</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const USERS={
+ admin:{password:'admin123',name:'Administrator',role:'Administrator',pages:['dashboard','materials','needs','inventory','suppliers','requests','orders','receiving','reports','users']},
+ ppic:{password:'ppic123',name:'Tim PPIC',role:'PPIC',pages:['dashboard','materials','needs','inventory','reports']},
+ produksi:{password:'prod123',name:'Bagian Produksi',role:'Produksi',pages:['dashboard','inventory']},
+ gudang:{password:'gudang123',name:'Bagian Gudang',role:'Gudang',pages:['dashboard','materials','inventory','receiving']},
+ pengadaan:{password:'pengadaan123',name:'Bagian Pengadaan',role:'Pengadaan',pages:['dashboard','materials','needs','inventory','suppliers','requests','orders','receiving','reports']},
+ supplier:{password:'supplier123',name:'CV Sari Alam',role:'Supplier',supplierId:'SUP-02',pages:['dashboard','supplier-portal']}
+};
+const seed={
+ materials:[
+  {id:'BB-001',name:'Jamur dewa',unit:'kg',min:50,warehouse:72,production:12,planned:120},
+  {id:'BB-002',name:'Jahe merah',unit:'kg',min:40,warehouse:60,production:25,planned:80},
+  {id:'BB-003',name:'Temulawak',unit:'kg',min:40,warehouse:25,production:10,planned:65},
+  {id:'BB-004',name:'Kunyit',unit:'kg',min:40,warehouse:65,production:8,planned:50},
+  {id:'BB-005',name:'Daun kelor',unit:'kg',min:25,warehouse:14,production:6,planned:40},
+  {id:'BB-006',name:'Madu',unit:'kg',min:25,warehouse:42,production:8,planned:60}
+ ],
+ needs:[
+  {id:'RP-001',product:'Teh herbal',period:'Desember 2026',material:'Jamur dewa',qty:120,status:'Terencana'},
+  {id:'RP-002',product:'Minuman herbal',period:'Desember 2026',material:'Jahe merah',qty:80,status:'Terencana'},
+  {id:'RP-003',product:'Ekstrak herbal',period:'Desember 2026',material:'Temulawak',qty:65,status:'Terencana'},
+  {id:'RP-004',product:'Serbuk kunyit',period:'Desember 2026',material:'Kunyit',qty:50,status:'Terencana'},
+  {id:'RP-005',product:'Minuman kelor',period:'Desember 2026',material:'Daun kelor',qty:40,status:'Terencana'},
+  {id:'RP-006',product:'Madu herbal',period:'Desember 2026',material:'Madu',qty:60,status:'Terencana'}
+ ],
+ suppliers:[
+  {id:'SUP-01',name:'PT Flora Nusantara',contact:'flora@example.test',materials:'Jamur dewa, Daun kelor',available:60,eta:3,status:'Aktif'},
+  {id:'SUP-02',name:'CV Sari Alam',contact:'sari@example.test',materials:'Jamur dewa, Temulawak, Madu',available:45,eta:3,status:'Aktif'}
+ ],
+ requests:[
+  {id:'REQ-001',supplierId:'SUP-01',supplier:'PT Flora Nusantara',material:'Jamur dewa',qty:36,available:0,eta:'',status:'Menunggu'},
+  {id:'REQ-002',supplierId:'SUP-02',supplier:'CV Sari Alam',material:'Jamur dewa',qty:36,available:0,eta:'',status:'Menunggu'}
+ ],
+ orders:[
+  {id:'PO-001',supplierId:'SUP-01',supplier:'PT Flora Nusantara',material:'Daun kelor',qty:20,received:0,date:'2026-12-08',status:'Dikirim'},
+  {id:'PO-002',supplierId:'SUP-02',supplier:'CV Sari Alam',material:'Temulawak',qty:45,received:0,date:'2026-12-09',status:'Dipesan'}
+ ],
+ receipts:[],
+ activities:[
+  {icon:'▣',title:'PO-002 menunggu pengiriman',desc:'Bagian Pengadaan · 09 Des 2026'},
+  {icon:'⇩',title:'PO-001 siap diterima',desc:'Bagian Gudang · 08 Des 2026'},
+  {icon:'▥',title:'Stok bahan diperbarui',desc:'Bagian Gudang · 08 Des 2026'}
+ ]
+};
+let memoryStore=null;
+let db=loadDB(),currentUser=null,currentPage='dashboard',modalType=null;
+function loadDB(){try{const saved=localStorage.getItem('herbaflow_app_db');return saved?JSON.parse(saved):JSON.parse(JSON.stringify(seed))}catch(e){return JSON.parse(JSON.stringify(memoryStore||seed))}}
+function saveDB(){try{localStorage.setItem('herbaflow_app_db',JSON.stringify(db))}catch(e){memoryStore=JSON.parse(JSON.stringify(db))}}
+function resetDB(){db=JSON.parse(JSON.stringify(seed));saveDB()}
+function totalStock(m){return Number(m.warehouse||0)+Number(m.production||0)}
+function money(n){return new Intl.NumberFormat('id-ID').format(n)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function statusPill(s){let c='gray';if(['Cukup','Sesuai','Diterima','Aktif','Selesai','Dikonfirmasi'].includes(s))c='green';else if(['Dikirim','Diproses','Menunggu konfirmasi','Menunggu','Dipesan'].includes(s))c='blue';else if(['Perlu pengadaan','Stok rendah','Parsial','Terencana'].includes(s))c='yellow';else if(['Ditolak','Tidak sesuai','Terlambat'].includes(s))c='red';return `<span class="pill ${c}"><span class="dot"></span>${esc(s)}</span>`}
+function toast(msg,isError=false){const t=document.getElementById('toast');t.textContent=msg;t.classList.toggle('error',!!isError);t.classList.add('show');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>t.classList.remove('show'),6500)}
+function can(action){const role=currentUser?.role;const map={material:['Administrator','Pengadaan','Gudang'],need:['Administrator','PPIC'],stock:['Administrator','Produksi','Gudang'],supplier:['Administrator','Pengadaan'],request:['Administrator','Pengadaan'],order:['Administrator','Pengadaan'],receipt:['Administrator','Gudang'],confirm:['Supplier']};return (map[action]||[]).includes(role)}
+function getNeedQty(material){return db.needs.filter(n=>n.material===material).reduce((a,n)=>a+Number(n.qty||0),0)}
+function getActivePOQty(material){return db.orders.filter(o=>o.material===material&&!['Diterima','Selesai'].includes(o.status)).reduce((a,o)=>a+Math.max(0,Number(o.qty||0)-Number(o.received||0)),0)}
+function netNeed(material){const m=db.materials.find(x=>x.name===material);return Math.max(0,getNeedQty(material)-(m?totalStock(m):0)-getActivePOQty(material))}
+function remainingPO(o){return Math.max(0,Number(o.qty||0)-Number(o.received||0))}
+document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();const u=document.getElementById('username').value.trim().toLowerCase(),p=document.getElementById('password').value;const a=USERS[u];if(!a||a.password!==p){document.getElementById('loginError').textContent='Username atau password belum sesuai.';return}currentUser={username:u,...a};document.getElementById('loginScreen').style.display='none';document.getElementById('app').style.display='block';document.getElementById('userName').textContent=a.name;document.getElementById('userRole').textContent=a.role;document.getElementById('userAvatar').textContent=a.name.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase();buildNav();showPage('dashboard')});
+function logout(){currentUser=null;document.getElementById('app').style.display='none';document.getElementById('loginScreen').style.display='grid';document.getElementById('password').value='';document.getElementById('loginError').textContent=''}
+function buildNav(){document.querySelectorAll('.nav button[data-page]').forEach(b=>{const pg=b.dataset.page;b.style.display=currentUser.pages.includes(pg)?'flex':'none';b.classList.remove('active')});document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page))}
+function showPage(pg){if(!currentUser||!currentUser.pages.includes(pg)){toast('Akses ditolak: menu tidak tersedia untuk role ini.',true);return}currentPage=pg;document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));const sec=document.getElementById('page-'+pg);if(sec)sec.classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===pg));document.getElementById('sidebar').classList.remove('open');renderAll()}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open')}
+function renderAll(){renderDashboard();if(currentPage==='materials')renderMaterials();if(currentPage==='needs')renderNeeds();if(currentPage==='inventory')renderInventory();if(currentPage==='suppliers')renderSuppliers();if(currentPage==='requests')renderRequests();if(currentPage==='orders')renderOrders();if(currentPage==='receiving')renderReceipts();if(currentPage==='reports')renderReports();if(currentPage==='users')renderUsers();if(currentPage==='supplier-portal')renderSupplierPortal()}
+function renderDashboard(){
+ const total=db.materials.reduce((a,m)=>a+totalStock(m),0),low=db.materials.filter(m=>totalStock(m)<m.min).length,pending=db.orders.filter(o=>!['Diterima','Selesai'].includes(o.status)).length,needs=db.needs.length;
+ document.getElementById('stats').innerHTML=[['Total stok bahan',money(total),'Gabungan stok gudang & produksi','▥'],['Bahan perlu perhatian',low,'Di bawah batas minimum','⚑'],['PO masih berjalan',pending,'Menunggu konfirmasi / pengiriman','▣'],['Rencana kebutuhan',needs,'Catatan kebutuhan aktif','▤']].map(x=>`<div class="stat"><div class="stat-top"><span>${x[0]}</span><span class="stat-icon">${x[3]}</span></div><strong>${x[1]}</strong><small>${x[2]}</small></div>`).join('');
+ document.getElementById('stockBars').innerHTML=db.materials.map(m=>{const n=totalStock(m),pct=Math.min(100,Math.round(n/Math.max(m.min*2,1)*100));return `<div class="bar-row"><span>${esc(m.name)}</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div><b>${money(n)}</b></div>`}).join('');
+ document.getElementById('activityList').innerHTML=db.activities.slice(0,4).map(a=>`<div class="activity-item"><div class="activity-icon">${a.icon}</div><div><strong>${esc(a.title)}</strong><small>${esc(a.desc)}</small></div></div>`).join('');
+ const orderCounts=['Dipesan','Dikirim','Diterima'].map(s=>({s,n:db.orders.filter(o=>o.status===s).length}));document.getElementById('orderSummary').innerHTML=orderCounts.map(o=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #eef2ee;font-size:10px"><span>${statusPill(o.s)}</span><b>${o.n}</b></div>`).join('');
+ const lowItems=db.materials.filter(m=>totalStock(m)<m.min);document.getElementById('alerts').innerHTML=lowItems.length?lowItems.map(m=>`<div class="alert"><div class="alert-icon">⚠</div><div><strong>${esc(m.name)} — stok rendah</strong><small>Stok ${totalStock(m)} ${m.unit}; minimum ${m.min} ${m.unit}.</small></div></div>`).join(''):'<div class="alert"><div class="alert-icon">✓</div><div><strong>Tidak ada stok di bawah minimum</strong><small>Seluruh bahan berada pada batas aman berdasarkan data yang tercatat.</small></div></div>';
+}
+function table(headers,rows){return `<div class="table-wrap"><table class="data-table"><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.join(''):`<tr><td colspan="${headers.length}"><div class="empty">Belum ada data untuk ditampilkan.</div></td></tr>`}</tbody></table></div>`}
+function renderMaterials(q=''){const list=db.materials.filter(m=>(m.name+' '+m.id).toLowerCase().includes(q.toLowerCase()));document.getElementById('materialsTable').innerHTML=table(['KODE','NAMA BAHAN','SATUAN','STOK TOTAL','MINIMUM','STATUS'],list.map(m=>`<tr><td>${m.id}</td><td><div class="cell-title">${esc(m.name)}</div><div class="cell-sub">Bahan baku</div></td><td>${m.unit}</td><td><b>${totalStock(m)}</b></td><td>${m.min}</td><td>${statusPill(totalStock(m)<m.min?'Stok rendah':'Cukup')}</td></tr>`))}
+function renderNeeds(q=''){const list=db.needs.filter(n=>(n.id+n.product+n.material+n.period).toLowerCase().includes(q.toLowerCase()));document.getElementById('needsTable').innerHTML=table(['ID RENCANA','PRODUK / PERIODE','BAHAN','KEBUTUHAN','STOK TOTAL','KEBUTUHAN BERSIH','STATUS'],list.map(n=>{const m=db.materials.find(x=>x.name===n.material);return `<tr><td><b>${n.id}</b></td><td><div class="cell-title">${esc(n.product)}</div><div class="cell-sub">${Number(n.productionQty||0)?money(n.productionQty)+' unit · ':''}${esc(n.period)}</div></td><td>${esc(n.material)}</td><td>${n.qty} kg</td><td>${m?totalStock(m):0} kg</td><td><b>${netNeed(n.material)} kg</b></td><td>${statusPill(n.status)}</td></tr>`}))}
+function renderInventory(q=''){const list=db.materials.filter(m=>(m.name+m.id).toLowerCase().includes(q.toLowerCase()));document.getElementById('inventoryTable').innerHTML=table(['KODE','BAHAN BAKU','GUDANG','PRODUKSI','TOTAL','MINIMUM','KEBUTUHAN BERSIH','STATUS','AKSI'],list.map(m=>`<tr><td>${m.id}</td><td><div class="cell-title">${esc(m.name)}</div></td><td>${m.warehouse} ${m.unit}</td><td>${m.production} ${m.unit}</td><td><b>${totalStock(m)} ${m.unit}</b></td><td>${m.min} ${m.unit}</td><td><b>${netNeed(m.name)} ${m.unit}</b></td><td>${statusPill(totalStock(m)<m.min?'Stok rendah':'Cukup')}</td><td>${can('stock')?`<button class="mini-btn" onclick="openModal('stock',{material:'${esc(m.name)}'})">Update stok</button>`:'—'}</td></tr>`))}
+function renderSuppliers(q=''){const list=db.suppliers.filter(s=>(s.name+s.materials+s.id).toLowerCase().includes(q.toLowerCase()));document.getElementById('suppliersTable').innerHTML=table(['ID','SUPPLIER','KONTAK','BAHAN YANG DIPASOK','TERSEDIA','ESTIMASI','STATUS'],list.map(s=>`<tr><td>${s.id}</td><td><div class="cell-title">${esc(s.name)}</div></td><td>${esc(s.contact)}</td><td>${esc(s.materials)}</td><td>${s.available} kg</td><td>${s.eta} hari</td><td>${statusPill(s.status)}</td></tr>`))}
+function renderRequests(q=''){const list=db.requests.filter(r=>(r.id+r.supplier+r.material+r.status).toLowerCase().includes(q.toLowerCase()));document.getElementById('requestsTable').innerHTML=table(['ID PERMINTAAN','SUPPLIER','BAHAN','DIMINTA','TERSEDIA','ESTIMASI PASOK','STATUS'],list.map(r=>`<tr><td><b>${r.id}</b></td><td>${esc(r.supplier)}</td><td>${esc(r.material)}</td><td>${r.qty} kg</td><td>${r.available||'—'} kg</td><td>${r.eta||'—'}</td><td>${statusPill(r.status)}</td></tr>`))}
+function renderOrders(q=''){let list=db.orders.filter(o=>(o.id+o.supplier+o.material+o.status).toLowerCase().includes(q.toLowerCase()));if(currentUser.role==='Supplier')list=list.filter(o=>o.supplierId===currentUser.supplierId);document.getElementById('ordersTable').innerHTML=table(['NOMOR PO','TANGGAL','SUPPLIER','BAHAN','JUMLAH','DITERIMA','SISA','STATUS','AKSI'],list.map(o=>`<tr><td><b>${o.id}</b></td><td>${o.date}</td><td>${esc(o.supplier)}</td><td>${esc(o.material)}</td><td>${o.qty} kg</td><td>${o.received||0} kg</td><td>${remainingPO(o)} kg</td><td>${statusPill(o.status)}</td><td>${can('order')?`<button class="mini-btn" onclick="advancePO('${o.id}')">Ubah status</button>`:'—'}</td></tr>`))}
+function renderReceipts(q=''){const list=db.receipts.filter(r=>(r.id+r.po+r.supplier+r.material).toLowerCase().includes(q.toLowerCase()));document.getElementById('receiptsTable').innerHTML=table(['ID PENERIMAAN','NOMOR PO','SUPPLIER','BAHAN','JUMLAH','TANGGAL','HASIL CEK'],list.map(r=>`<tr><td><b>${r.id}</b></td><td>${r.po}</td><td>${esc(r.supplier)}</td><td>${esc(r.material)}</td><td>${r.qty} kg</td><td>${r.date}</td><td>${statusPill(r.condition)}</td></tr>`))}
+function renderReports(){const total=db.materials.reduce((a,m)=>a+totalStock(m),0),low=db.materials.filter(m=>totalStock(m)<m.min).length;document.getElementById('reportStats').innerHTML=[['Total stok',money(total),'kg'],['Jumlah bahan',db.materials.length,'jenis bahan'],['Stok rendah',low,'perlu ditindaklanjuti'],['Purchase order',db.orders.length,'seluruh PO tercatat']].map(x=>`<div class="stat"><div class="stat-top">${x[0]}</div><strong>${x[1]}</strong><small>${x[2]}</small></div>`).join('');document.getElementById('reportTable').innerHTML=table(['BAHAN','KEBUTUHAN RENCANA','STOK GUDANG','STOK PRODUKSI','STOK TOTAL','KEBUTUHAN BERSIH','PO AKTIF'],db.materials.map(m=>`<tr><td>${esc(m.name)}</td><td>${getNeedQty(m.name)} kg</td><td>${m.warehouse} kg</td><td>${m.production} kg</td><td><b>${totalStock(m)} kg</b></td><td><b>${netNeed(m.name)} kg</b></td><td>${getActivePOQty(m.name)} kg</td></tr>`))}
+function renderUsers(){const rows=Object.entries(USERS).map(([u,a])=>`<tr><td><b>${u}</b></td><td>${a.name}</td><td>${a.role}</td><td>${a.pages.map(x=>x.replace('-',' ')).join(', ')}</td></tr>`);document.getElementById('usersTable').innerHTML=table(['USERNAME','NAMA PENGGUNA','ROLE','AKSES MENU'],rows)}
+function renderSupplierPortal(){const reqs=db.requests.filter(r=>r.supplierId===currentUser.supplierId);const pos=db.orders.filter(o=>o.supplierId===currentUser.supplierId);document.getElementById('supplierPortalTable').innerHTML=`<div class="panel-head"><div><h3>Permintaan pasokan untuk ${esc(currentUser.name)}</h3><p>Supplier hanya dapat mengakses permintaan miliknya.</p></div></div>`+table(['ID PERMINTAAN','BAHAN','JUMLAH DIMINTA','KETERSEDIAAN','ESTIMASI','STATUS','AKSI'],reqs.map(r=>`<tr><td><b>${r.id}</b></td><td>${esc(r.material)}</td><td>${r.qty} kg</td><td>${r.available||'—'} kg</td><td>${r.eta||'—'}</td><td>${statusPill(r.status)}</td><td><button class="mini-btn" onclick="confirmRequest('${r.id}')">Konfirmasi</button></td></tr>`))+`<div style="height:16px"></div><div class="panel-head"><div><h3>Purchase order saya</h3><p>Perbarui status setelah pesanan dikirim.</p></div></div>`+table(['NOMOR PO','BAHAN','JUMLAH','STATUS','AKSI'],pos.map(o=>`<tr><td><b>${o.id}</b></td><td>${esc(o.material)}</td><td>${o.qty} kg</td><td>${statusPill(o.status)}</td><td>${o.status==='Dipesan'?`<button class="mini-btn" onclick="supplierShip('${o.id}')">Tandai dikirim</button>`:'—'}</td></tr>`))}
+function field(label,name,placeholder='',type='text',value='',extra=''){return `<div class="field"><label>${label}</label><input name="${name}" type="${type}" placeholder="${placeholder}" value="${esc(value)}" ${extra} required></div>`}
+function selectField(label,name,options){return `<div class="field"><label>${label}</label><select name="${name}" required>${options}</select></div>`}
+function openModal(type,data={}){if(!can(type)){toast('Akses ditolak untuk tindakan ini.',true);return}modalType=type;let fields='';const materialOptions=db.materials.map(m=>`<option value="${esc(m.name)}" ${data.material===m.name?'selected':''}>${esc(m.name)}</option>`).join('');const supplierOptions=db.suppliers.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');
+ const titles={material:'Tambah Bahan Baku',need:'Input Kebutuhan Produksi',stock:'Perbarui Persediaan',supplier:'Tambah Supplier',request:'Buat Permintaan Pasokan',order:'Buat Purchase Order',receipt:'Catat Penerimaan',confirm:'Konfirmasi Ketersediaan'};document.getElementById('modalTitle').textContent=titles[type]||'Form';
+ if(type==='material')fields=`<div class="form-grid">${field('Kode bahan','id','BB-007')}${field('Nama bahan','name','Nama bahan baku')}${selectField('Satuan','unit','<option>kg</option><option>gram</option><option>liter</option><option>pcs</option>')}${field('Batas minimum','min','0','number','0')}</div>`;
+ if(type==='need')fields=`<div class="form-grid">${field('Nama produk','product','Nama produk')}${field('Periode','period','Contoh: Januari 2027')}${field('Jumlah produksi (unit)','productionQty','500','number')}${selectField('Bahan baku','material',materialOptions)}${field('Jumlah kebutuhan bahan (kg)','qty','10','number')}</div>`;
+ if(type==='stock'){let locOptions=currentUser.role==='Produksi'?'<option value="production">Lini produksi</option>':currentUser.role==='Gudang'?'<option value="warehouse">Gudang</option>':'<option value="warehouse">Gudang</option><option value="production">Lini produksi</option>';fields=`<div class="form-grid">${selectField('Bahan baku','material',materialOptions)}${selectField('Lokasi','location',locOptions)}${field('Jumlah stok terbaru (kg)','qty','0','number') }<div class="field wide"><label>Catatan pembaruan</label><input name="note" placeholder="Contoh: hasil stock opname" required></div></div>`;}
+ if(type==='supplier')fields=`<div class="form-grid">${field('ID supplier','id','SUP-03')}${field('Nama supplier','name','Nama perusahaan')}${field('Kontak','contact','email atau telepon')}<div class="field wide">${field('Bahan yang dipasok','materials','Nama bahan')}</div>${field('Jumlah tersedia','available','0','number')}${field('Estimasi pasok (hari)','eta','1','number')}</div>`;
+ if(type==='request')fields=`<div class="form-grid">${selectField('Bahan baku','material',materialOptions)}${selectField('Supplier','supplierId',supplierOptions)}${field('Jumlah diminta (kg)','qty','36','number')}<div class="field wide"><small style="color:#718078">Kebutuhan bersih saat ini untuk Jamur dewa: ${netNeed('Jamur dewa')} kg.</small></div></div>`;
+ if(type==='order'){const confirmed=db.requests.filter(r=>r.status==='Dikonfirmasi');fields=`<div class="form-grid">${field('Nomor PO','id','PO-003','text','PO-003')}${selectField('Permintaan terkonfirmasi','requestId',confirmed.map(r=>`<option value="${r.id}">${r.id} — ${esc(r.supplier)} — ${esc(r.material)} (${r.available} kg tersedia)</option>`).join(''))}${field('Jumlah dipesan (kg)','qty','36','number')}</div>`;}
+ if(type==='receipt'){const shipped=db.orders.filter(o=>o.status==='Dikirim');fields=`<div class="form-grid">${field('ID penerimaan','id','RCV-002')}${selectField('Purchase Order','po',shipped.map(o=>`<option value="${o.id}">${o.id} — ${esc(o.material)} (sisa ${remainingPO(o)} kg)</option>`).join(''))}${field('Jumlah diterima (kg)','qty','20','number')}${selectField('Hasil pemeriksaan','condition','<option>Sesuai</option><option>Parsial</option><option>Tidak sesuai</option>')}</div>`;}
+ if(type==='confirm'){const req=db.requests.find(r=>r.id===data.requestId);fields=`<div class="form-grid">${field('ID permintaan','requestId','', 'text',req?.id||'')}${field('Jumlah tersedia (kg)','available','45','number','45')}${field('Estimasi tanggal pasok','eta','YYYY-MM-DD','date','2026-12-20')}</div>`;}
+ document.getElementById('modalFields').innerHTML=fields;document.getElementById('modalBackdrop').classList.add('show')}
+function closeModal(){document.getElementById('modalBackdrop').classList.remove('show');modalType=null}
+function submitModal(e){e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());const qty=Number(f.qty);
+ if(modalType==='need'){const productionQty=Number(f.productionQty);if(!f.product.trim()||!f.period.trim()||!f.material||!Number.isFinite(productionQty)||productionQty<=0||!Number.isFinite(qty)||qty<=0){toast('Data rencana tidak valid. Jumlah produksi dan kebutuhan bahan harus lebih dari 0.',true);return}const id='RP-'+String(Math.max(0,...db.needs.map(n=>Number((n.id.match(/\d+/)||[0])[0])))+1).padStart(3,'0');db.needs.push({id,product:f.product,period:f.period,material:f.material,qty,productionQty,status:'Terencana'});db.activities.unshift({icon:'▤',title:id+' berhasil ditambahkan',desc:'PPIC · baru saja'});saveDB();closeModal();renderAll();toast('Berhasil: '+id+' ditambahkan. Jumlah rencana menjadi '+db.needs.length+'.');return}
+ if(modalType==='stock'){if(!Number.isFinite(qty)||qty<0){toast('Stok tidak boleh negatif.',true);return}const m=db.materials.find(x=>x.name===f.material);if(!m){toast('Bahan baku tidak ditemukan.',true);return}m[f.location]=qty;db.activities.unshift({icon:'▥',title:'Stok '+m.name+' diperbarui',desc:currentUser.role+' · baru saja'});saveDB();closeModal();renderAll();toast('Berhasil: stok '+m.name+' diperbarui menjadi '+qty+' kg.');return}
+ if(modalType==='request'){if(!Number.isFinite(qty)||qty<=0){toast('Jumlah permintaan harus lebih dari 0.',true);return}const remaining=netNeed(f.material);if(qty>remaining){toast('Permintaan ditolak: jumlah melebihi sisa kebutuhan '+remaining+' kg.',true);return}const supplier=db.suppliers.find(s=>s.id===f.supplierId);if(!supplier){toast('Supplier tidak ditemukan.',true);return}const id='REQ-'+String(db.requests.length+1).padStart(3,'0');db.requests.push({id,supplierId:supplier.id,supplier:supplier.name,material:f.material,qty,available:0,eta:'',status:'Menunggu'});saveDB();closeModal();renderAll();toast('Berhasil: '+id+' dibuat. Jumlah permintaan menjadi '+db.requests.length+'.');return}
+ if(modalType==='confirm'){const r=db.requests.find(x=>x.id===f.requestId);if(!r||r.supplierId!==currentUser.supplierId){toast(r.id+' ditolak: permintaan bukan milik supplier ini.',true);return}if(!Number.isFinite(Number(f.available))||Number(f.available)<0||!f.eta){toast('Data konfirmasi tidak valid.',true);return}r.available=Number(f.available);r.eta=f.eta;r.status='Dikonfirmasi';saveDB();closeModal();renderAll();toast(r.id+' berhasil dikonfirmasi dengan ketersediaan '+r.available+' kg.');return}
+ if(modalType==='order'){const r=db.requests.find(x=>x.id===f.requestId);if(!r||r.status!=='Dikonfirmasi'){toast('PO hanya dapat dibuat dari permintaan yang telah dikonfirmasi.',true);return}const limit=Math.min(Number(r.qty),Number(r.available),netNeed(r.material));if(!Number.isFinite(qty)||qty<=0||qty>limit){toast('Jumlah melebihi pasokan atau sisa kebutuhan ('+limit+' kg). PO tidak dibuat.',true);return}if(db.orders.some(o=>o.id===f.id)){toast('Nomor PO sudah digunakan.',true);return}db.orders.push({id:f.id,supplierId:r.supplierId,supplier:r.supplier,material:r.material,qty,received:0,date:'2026-12-10',status:'Dipesan'});r.status='Dipesan';db.activities.unshift({icon:'▣',title:f.id+' diterbitkan',desc:'Pengadaan · baru saja'});saveDB();closeModal();renderAll();toast('Berhasil: '+f.id+' diterbitkan dengan status Dipesan.');return}
+ if(modalType==='receipt'){const o=db.orders.find(x=>x.id===f.po);if(!o||o.status!=='Dikirim'){toast('Penerimaan ditolak: PO belum berstatus Dikirim.',true);return}const remaining=remainingPO(o);if(!Number.isFinite(qty)||qty<=0||qty>remaining){toast('Penerimaan ditolak: jumlah melebihi sisa PO '+remaining+' kg.',true);return}const m=db.materials.find(x=>x.name===o.material);db.receipts.push({id:f.id,po:o.id,supplier:o.supplier,material:o.material,qty,date:'2026-12-10',condition:f.condition});if(f.condition==='Sesuai'){if(m)m.warehouse+=qty;o.received+=qty;if(remainingPO(o)===0)o.status='Diterima'}else{db.activities.unshift({icon:'⚠',title:'Penerimaan '+f.id+' tidak sesuai',desc:'Stok tidak ditambahkan'});}saveDB();closeModal();renderAll();toast(f.condition==='Sesuai'?'Penerimaan berhasil. Stok gudang diperbarui.':'Penerimaan tercatat, tetapi stok tidak bertambah karena hasil pemeriksaan Tidak sesuai.');return}
+ if(modalType==='material'){if(db.materials.some(m=>m.id===f.id)){toast('Kode bahan sudah digunakan.',true);return}db.materials.push({id:f.id,name:f.name,unit:f.unit,min:Number(f.min),warehouse:0,production:0,planned:0});}
+ if(modalType==='supplier'){db.suppliers.push({id:f.id,name:f.name,contact:f.contact,materials:f.materials,available:Number(f.available),eta:Number(f.eta),status:'Aktif'});}
+ saveDB();closeModal();renderAll();toast('Data berhasil disimpan pada browser ini')}
+document.getElementById('modalForm').addEventListener('submit',submitModal);
+function confirmRequest(id){const r=db.requests.find(x=>x.id===id);if(!r||r.supplierId!==currentUser.supplierId){toast(id+' ditolak: permintaan bukan milik supplier ini.',true);return}openModal('confirm',{requestId:id})}
+function supplierUpdate(id){confirmRequest(id)}
+function supplierShip(id){const o=db.orders.find(x=>x.id===id);if(!o||o.supplierId!==currentUser.supplierId){toast('Akses ditolak: PO bukan milik supplier ini.',true);return}if(o.status!=='Dipesan'){toast('Status PO tidak dapat diubah pada tahap ini.',true);return}o.status='Dikirim';saveDB();renderAll();toast(id+' berhasil diperbarui menjadi Dikirim.')}
+function advancePO(id){if(!can('order')){toast('Akses ditolak.',true);return}const o=db.orders.find(x=>x.id===id);if(!o)return;const steps=['Menunggu konfirmasi','Diproses','Dipesan','Dikirim','Diterima'];let i=steps.indexOf(o.status);o.status=steps[Math.min(i+1,steps.length-1)];saveDB();renderAll();toast('Status '+id+' menjadi '+o.status)}
+function adjustStock(id){const m=db.materials.find(x=>x.id===id);if(m)openModal('stock',{material:m.name})}
+function editMaterial(id){const m=db.materials.find(x=>x.id===id);if(!m)return;const newMin=prompt('Ubah batas minimum untuk '+m.name,m.min);if(newMin!==null&&!isNaN(+newMin)){m.min=+newMin;saveDB();renderAll();toast('Batas minimum diperbarui')}}
+function makePO(id){const n=db.needs.find(x=>x.id===id);if(!n)return;const r=db.requests.find(x=>x.material===n.material&&x.status==='Dikonfirmasi');if(!r){toast('Belum ada konfirmasi supplier untuk bahan ini.',true);return}openModal('order')}
+function exportCSV(){const rows=[['Kode','Bahan','Satuan','Gudang','Produksi','Total','Minimum'],...db.materials.map(m=>[m.id,m.name,m.unit,m.warehouse,m.production,totalStock(m),m.min])];const csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='rekap-persediaan-herbaflow.csv';a.click();URL.revokeObjectURL(a.href)}
+function resetAppData(){if(!confirm('Kembalikan semua data ke kondisi awal?'))return;resetDB();renderAll();toast('Data awal dipulihkan')}
+</script>
+</body>
+</html>
